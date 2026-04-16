@@ -320,9 +320,14 @@ class LaunchPadActivity : ComponentActivity() {
             }
         }
 
+        // Exclude the Launch Pad app itself from the list so it doesn't appear
+        // when users open the drawer.
+        // `packageName` refers to this Activity's package, which is the
+        // application's ID (org.archuser.launchpad).
         return activities
             .asSequence()
             .mapNotNull(::toLaunchableApp)
+            .filterNot { it.packageName == packageName }
             .sortedWith(appComparator)
             .toList()
     }
