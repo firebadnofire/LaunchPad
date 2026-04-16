@@ -9,15 +9,15 @@
         </intent>
     </queries>
 
-    <application
-        android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/launchpad_icon"
-        android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.LaunchPad">
+<application
+    android:allowBackup="true"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:fullBackupContent="@xml/backup_rules"
+    android:icon="@mipmap/launchpad_icon"
+    android:label="@string/app_name"
+    android:roundIcon="@mipmap/launchpad_icon"
+    android:supportsRtl="true"
+    android:theme="@style/Theme.LaunchPad">
         <activity
             android:name=".LaunchPadActivity"
             android:exported="true">
