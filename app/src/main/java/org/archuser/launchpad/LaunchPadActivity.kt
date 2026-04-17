@@ -476,7 +476,13 @@ private class AppViewHolder(parent: ViewGroup) : RecyclerView.ViewHolder(
         iconView.setImageDrawable(app.icon)
         labelView.text = app.label
         itemView.contentDescription = app.label
+        // Normal tap launches the app
         itemView.setOnClickListener { onAppClick(app) }
+        // Long press shows an "App Info" dialog with an info icon
+        itemView.setOnLongClickListener {
+            showAppInfoDialog(app)
+            true
+        }
     }
 
     private companion object {
@@ -488,3 +494,21 @@ private class AppViewHolder(parent: ViewGroup) : RecyclerView.ViewHolder(
 private fun View.dp(value: Int): Int {
     return (value * resources.displayMetrics.density).toInt()
 }
+
+    // Helper to display an app‑info dialog on long‑press
+    private fun showAppInfoDialog(app: LaunchableApp) {
+        android.app.AlertDialog.Builder(this@LaunchPadActivity).apply {
+            setTitle(app.label)
+            setIcon(android.R.drawable.ic_menu_info_details)
+            setPositiveButton("App Info") { _, _ -> openAppInfo(app) }
+            setNegativeButton("Cancel", null)
+            show()
+        }
+    }
+
+    private fun openAppInfo(app: LaunchableApp) {
+        val intent = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+        intent.data = android.net.Uri.parse("package:${app.packageName}")
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        this@LaunchPadActivity.startActivity(intent)
+    }
