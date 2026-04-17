@@ -480,7 +480,7 @@ private class AppViewHolder(parent: ViewGroup) : RecyclerView.ViewHolder(
         itemView.setOnClickListener { onAppClick(app) }
         // Long press shows an "App Info" dialog with an info icon
         itemView.setOnLongClickListener {
-            showAppInfoDialog(app)
+            showAppInfoDialog(itemView.context, app)
             true
         }
     }
@@ -495,20 +495,20 @@ private fun View.dp(value: Int): Int {
     return (value * resources.displayMetrics.density).toInt()
 }
 
-    // Helper to display an app‑info dialog on long‑press
-    private fun showAppInfoDialog(app: LaunchableApp) {
-        android.app.AlertDialog.Builder(this@LaunchPadActivity).apply {
-            setTitle(app.label)
-            setIcon(android.R.drawable.ic_menu_info_details)
-            setPositiveButton("App Info") { _, _ -> openAppInfo(app) }
-            setNegativeButton("Cancel", null)
-            show()
-        }
+// Helper to display an app-info dialog on long-press.
+private fun showAppInfoDialog(context: android.content.Context, app: LaunchableApp) {
+    android.app.AlertDialog.Builder(context).apply {
+        setTitle(app.label)
+        setIcon(android.R.drawable.ic_menu_info_details)
+        setPositiveButton("App Info") { _, _ -> openAppInfo(context, app) }
+        setNegativeButton("Cancel", null)
+        show()
     }
+}
 
-    private fun openAppInfo(app: LaunchableApp) {
-        val intent = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-        intent.data = android.net.Uri.parse("package:${app.packageName}")
-        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-        this@LaunchPadActivity.startActivity(intent)
-    }
+private fun openAppInfo(context: android.content.Context, app: LaunchableApp) {
+    val intent = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+    intent.data = android.net.Uri.parse("package:${app.packageName}")
+    intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    context.startActivity(intent)
+}
